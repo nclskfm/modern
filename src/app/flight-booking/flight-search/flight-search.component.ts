@@ -1,13 +1,9 @@
-import {
-  Component,
-  inject,
-  linkedSignal,
-} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FlightCardComponent } from '../flight-card/flight-card.component';
-import { FlightBookingStore } from '../flight-booking.store';
+import { Component, inject, linkedSignal } from '@angular/core';
 import { Control, form, minLength, required } from '@angular/forms/signals';
 import { debounceSignal } from 'src/app/shared/debounce-signal';
+import { FlightBookingStore } from '../flight-booking.store';
+import { FlightCardComponent } from '../flight-card/flight-card.component';
 
 @Component({
   selector: 'app-flight-search',
@@ -35,11 +31,13 @@ export class FlightSearchComponent {
 
   constructor() {
     this.store.reload();
-    this.store.updateFilter(this.debouncedFilter);
+    // disable automatic reload on filter change
+    // this.store.updateFilter(this.debouncedFilter);
   }
 
   search(): void {
-    this.store.reload();
+    // this.store.reload();
+    this.store.updateFilter(this.filterForm().value);
   }
 
   updateBasket(flightId: number, selected: boolean): void {
